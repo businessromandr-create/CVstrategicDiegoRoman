@@ -1,0 +1,1730 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="CV Web de Diego R. Román Espinoza — Diseño Visual Estratégico · Contenido Digital · Gestión de Marca" />
+  <title>Diego R. Román Espinoza | CV Web</title>
+
+  <style>
+    :root{
+      /* Paleta (naranja + blanco + negro) inspirada en la referencia */
+      --bg: #0b0b0d;
+      --panel: #111114;
+      --panel-2: #17171b;
+      --white: #ffffff;
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --soft: rgba(255,255,255,.55);
+      --line: rgba(255,255,255,.12);
+
+      --paper: #ffffff;
+      --ink: #0f0f12;
+      --ink-2: #1b1b20;
+      --ink-3: rgba(15,15,18,.65);
+      --paper-line: rgba(15,15,18,.10);
+
+      --accent: #f59e0b;      /* naranja */
+      --accent-2: #fb923c;    /* naranja suave */
+      --ok: #22c55e;
+
+      --radius: 18px;
+      --radius-sm: 14px;
+
+      --shadow: 0 22px 70px rgba(0,0,0,.45);
+      --shadow-soft: 0 12px 35px rgba(0,0,0,.28);
+
+      --max: 1120px;
+      --gap: 18px;
+
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--font);
+      background:
+        radial-gradient(900px 380px at 20% 10%, rgba(245,158,11,.18), transparent 60%),
+        radial-gradient(900px 380px at 85% 30%, rgba(255,255,255,.06), transparent 60%),
+        linear-gradient(180deg, #060608 0%, var(--bg) 60%, #07070a 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a{ color: inherit; text-decoration:none; }
+    .container{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 16px 14px 60px;
+    }
+
+    /* === EFECTOS PARALLAX PREMIUM === */
+    /* Capa de profundidad para parallax */
+    .parallax-layer{
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Profundidad multi-layer */
+    .depth-1{ transform: translateZ(10px); }
+    .depth-2{ transform: translateZ(20px); }
+    .depth-3{ transform: translateZ(30px); }
+    
+    /* Parallax en scroll suave */
+    .parallax-scroll{
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Hover 3D micro-interaction */
+    .parallax-3d{
+      transform-style: preserve-3d;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .parallax-3d:hover{
+      transform: perspective(1000px) rotateX(2deg) rotateY(-3deg) translateZ(10px);
+    }
+
+    /* Topbar (mobile-first) */
+    .topbar{
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      backdrop-filter: blur(10px);
+      background: rgba(11,11,13,.78);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      transform: translateZ(100px);
+    }
+
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      min-width: 180px;
+    }
+    .mark{
+      width: 11px; height: 11px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 0 6px rgba(245,158,11,.10);
+      flex: 0 0 auto;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .brand:hover .mark{
+      transform: scale(1.2) rotate(180deg);
+    }
+    .brand strong{ display:block; font-size: 13px; letter-spacing: .2px; }
+    .brand span{ display:block; font-size: 12px; color: var(--muted); }
+
+    .nav{
+      display:flex;
+      gap: 8px;
+      overflow:auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar{ display:none; }
+    .chip{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      white-space: nowrap;
+      transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1), border-color .15s ease, background .15s ease;
+    }
+    .chip:hover{ 
+      transform: translateY(-2px) translateZ(5px); 
+      border-color: rgba(245,158,11,.28); 
+      background: rgba(255,255,255,.06); 
+      color: var(--text); 
+    }
+
+    /* Layout principal: mobile-first (columna) */
+    .layout{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: var(--gap);
+      margin-top: 14px;
+      perspective: 2000px;
+      transform-style: preserve-3d;
+    }
+
+    /* En desktop: sidebar + contenido (como la referencia) */
+    @media (min-width: 980px){
+      .container{ padding: 22px 18px 70px; }
+      .layout{
+        grid-template-columns: 360px 1fr;
+        align-items: start;
+        gap: 22px;
+        margin-top: 18px;
+      }
+    }
+
+    .card{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+    }
+    
+    .card:hover{
+      box-shadow: 0 30px 60px rgba(0,0,0,.55);
+    }
+
+    /* Sidebar (oscuro) */
+    .sidebar{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.03));
+      position: sticky;
+      top: 80px;
+    }
+    .hero-band{
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #1b1304;
+      padding: 16px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-band::before{
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,.15) 0%, transparent 70%);
+      animation: parallaxGlow 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes parallaxGlow{
+      0%, 100%{ transform: translate(0, 0); }
+      50%{ transform: translate(30px, 20px); }
+    }
+    .hero-band .name{
+      margin:0;
+      font-size: 20px;
+      font-weight: 850;
+      letter-spacing: -0.2px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-band .role{
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: .95;
+      position: relative;
+      z-index: 2;
+    }
+
+    .profile-box{
+      padding: 16px;
+      display:grid;
+      gap: 14px;
+    }
+    .photo-row{
+      display:flex;
+      align-items:center;
+      gap: 14px;
+    }
+    .photo{
+      width: 86px; height: 86px;
+      border-radius: 18px;  /* suave, moderno */
+      background: #0f0f12;
+      border: 2px solid rgba(245,158,11,.45);
+      box-shadow: 0 16px 35px rgba(0,0,0,.35);
+      overflow:hidden;
+      flex: 0 0 auto;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .photo:hover{
+      transform: scale(1.05) translateZ(15px);
+    }
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      object-position: center;
+      filter: grayscale(100%) contrast(1.05);
+      display:block;
+      transition: filter 0.5s ease;
+    }
+    .photo:hover img{
+      filter: grayscale(0%) contrast(1.1);
+    }
+    .quick{
+      min-width: 0;
+    }
+    .quick .headline{
+      margin:0;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      font-size: 13.8px;
+      line-height: 1.2;
+    }
+    .quick .meta{
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12.8px;
+      line-height: 1.35;
+    }
+    .value{
+      border: 1px solid rgba(245,158,11,.28);
+      background: rgba(245,158,11,.10);
+      border-radius: 14px;
+      padding: 12px 12px;
+      color: rgba(255,255,255,.88);
+      line-height: 1.45;
+      font-size: 13.2px;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+    }
+    .value:hover{
+      transform: translateY(-2px);
+      background: rgba(245,158,11,.15);
+    }
+    .value strong{ color: #fff; }
+
+    .cta{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 9px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      font-weight: 850;
+      font-size: 13px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1), border-color .15s ease, background .15s ease, box-shadow .3s ease;
+      text-align:center;
+      user-select:none;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::before{
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      transform: translate(-50%, -50%);
+      transition: width 0.5s ease, height 0.5s ease;
+    }
+    .btn:hover::before{
+      width: 300px;
+      height: 300px;
+    }
+    .btn:hover{
+      transform: translateY(-3px) translateZ(10px);
+      border-color: rgba(245,158,11,.30);
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 10px 25px rgba(245,158,11,.25);
+    }
+    .btn.primary{
+      border-color: rgba(245,158,11,.45);
+      background: linear-gradient(135deg, rgba(245,158,11,.22), rgba(251,146,60,.16));
+    }
+    .btn small{
+      display:block;
+      font-size: 11px;
+      font-weight: 750;
+      color: rgba(255,255,255,.72);
+      position: relative;
+      z-index: 1;
+    }
+
+    .side-section{
+      padding: 0 16px 16px;
+      display:grid;
+      gap: 14px;
+    }
+    .side-title{
+      margin: 2px 0 0;
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.70);
+      display:flex;
+      align-items:center;
+      gap: 10px;
+    }
+    .side-title:after{
+      content:"";
+      height:1px;
+      flex: 1 1 auto;
+      background: rgba(255,255,255,.12);
+    }
+    .list{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap: 10px;
+    }
+    .li{
+      display:flex;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13.2px;
+      line-height: 1.45;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .li:hover{
+      transform: translateX(5px);
+    }
+    .pin{
+      width: 9px; height: 9px; border-radius: 50%;
+      background: rgba(245,158,11,.9);
+      box-shadow: 0 0 0 6px rgba(245,158,11,.12);
+      margin-top: 6px;
+      flex: 0 0 auto;
+      transition: transform 0.3s ease;
+    }
+    .li:hover .pin{
+      transform: scale(1.3);
+    }
+
+    /* Content (papel blanco como en la referencia) */
+    .content{
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+    }
+    .content-top{
+      padding: 16px 16px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #1b1304;
+      display:flex;
+      align-items:flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+    .content-top::after{
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -50%;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255,255,255,.12) 0%, transparent 70%);
+      animation: parallaxFloat 10s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes parallaxFloat{
+      0%, 100%{ transform: translate(0, 0); }
+      50%{ transform: translate(-20px, 15px); }
+    }
+    .content-top h1{
+      margin:0;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      position: relative;
+      z-index: 2;
+    }
+    .content-top p{
+      margin: 6px 0 0;
+      font-size: 13px;
+      font-weight: 750;
+      opacity: .95;
+      position: relative;
+      z-index: 2;
+    }
+    .content-body{
+      padding: 16px;
+      display:grid;
+      gap: 14px;
+    }
+
+    .section{
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: rgba(255,255,255,.72);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+      position: relative;
+    }
+    .section:hover{
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,.12);
+    }
+    .section-head{
+      display:flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .section h2{
+      margin:0;
+      font-size: 14.5px;
+      font-weight: 950;
+      letter-spacing: -0.15px;
+      color: var(--ink);
+    }
+    .section .hint{
+      margin:0;
+      font-size: 12px;
+      color: var(--ink-3);
+      font-weight: 750;
+    }
+
+    .profile-text{
+      margin:0;
+      color: var(--ink-2);
+      font-size: 13.7px;
+      line-height: 1.65;
+    }
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .tag{
+      border: 1px solid rgba(15,15,18,.10);
+      background: rgba(245,158,11,.10);
+      color: rgba(15,15,18,.85);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 850;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+    }
+    .tag:hover{
+      transform: translateY(-2px) scale(1.05);
+      background: rgba(245,158,11,.18);
+    }
+
+    /* Timeline (colapsable) */
+    .timeline{
+      position: relative;
+      padding-left: 18px;
+      display:grid;
+      gap: 10px;
+    }
+    .timeline:before{
+      content:"";
+      position:absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: rgba(15,15,18,.14);
+    }
+    .job{
+      position: relative;
+      border: 1px solid rgba(15,15,18,.10);
+      border-radius: 14px;
+      background: #fff;
+      overflow:hidden;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    }
+    .job:hover{
+      transform: translateX(8px) translateZ(5px);
+      box-shadow: -5px 5px 20px rgba(245,158,11,.15);
+    }
+    .job:before{
+      content:"";
+      position:absolute;
+      left: -1px;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    }
+    .node{
+      position:absolute;
+      left: -2px;
+      top: 16px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(245,158,11,.14);
+      border: 2px solid #fff;
+      transition: transform 0.3s ease;
+    }
+    .job:hover .node{
+      transform: scale(1.4);
+    }
+    .job-head{
+      padding: 12px 12px 10px 14px;
+      display:flex;
+      justify-content: space-between;
+      align-items:flex-start;
+      gap: 10px;
+    }
+    .job-title{
+      margin:0;
+      font-size: 13.6px;
+      font-weight: 950;
+      color: var(--ink);
+      letter-spacing: -0.1px;
+    }
+    .job-meta{
+      margin: 4px 0 0;
+      font-size: 12.6px;
+      color: rgba(15,15,18,.75);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .job-period{
+      font-size: 12px;
+      font-weight: 900;
+      color: rgba(15,15,18,.86);
+      border: 1px solid rgba(15,15,18,.10);
+      background: rgba(15,15,18,.03);
+      padding: 8px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .job-actions{
+      padding: 0 12px 12px 14px;
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .toggle{
+      border: 1px solid rgba(15,15,18,.14);
+      background: rgba(15,15,18,.03);
+      color: rgba(15,15,18,.78);
+      padding: 9px 10px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 950;
+      cursor:pointer;
+      transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1), border-color .15s ease, background .15s ease;
+      position: relative;
+    }
+    .toggle:hover{ 
+      transform: translateY(-2px); 
+      border-color: rgba(245,158,11,.35); 
+      background: rgba(245,158,11,.10); 
+    }
+
+    .job-details{
+      display:none;
+      padding: 0 14px 14px;
+      border-top: 1px solid rgba(15,15,18,.08);
+    }
+    .job-details.open{ display:block; }
+    .job-details ul{
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: rgba(15,15,18,.80);
+      font-size: 13.2px;
+      line-height: 1.6;
+    }
+
+    /* Habilidades (cards + detalles colapsables) */
+    .grid-2{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 860px){
+      .grid-2{ grid-template-columns: 1fr 1fr; }
+    }
+    .skillcard{
+      border: 1px solid rgba(15,15,18,.10);
+      background: #fff;
+      border-radius: 16px;
+      overflow:hidden;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    }
+    .skillcard:hover{
+      transform: translateY(-8px) rotateX(1deg);
+      box-shadow: 0 20px 40px rgba(0,0,0,.15);
+    }
+    .skillhead{
+      padding: 12px 12px;
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      gap: 10px;
+      background: rgba(245,158,11,.10);
+    }
+    .skillhead h3{
+      margin:0;
+      font-size: 13.2px;
+      font-weight: 950;
+      letter-spacing: -0.1px;
+      color: rgba(15,15,18,.92);
+    }
+    .level{
+      font-size: 12px;
+      font-weight: 950;
+      color: rgba(15,15,18,.82);
+      border: 1px solid rgba(15,15,18,.12);
+      background: rgba(255,255,255,.8);
+      padding: 6px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .skillbody{
+      padding: 12px 12px;
+      display:grid;
+      gap: 10px;
+    }
+    .row{
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      gap: 10px;
+      border: 1px solid rgba(15,15,18,.10);
+      border-radius: 14px;
+      padding: 10px 10px;
+      background: rgba(15,15,18,.02);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+    }
+    .row:hover{
+      transform: translateX(5px);
+      background: rgba(245,158,11,.05);
+    }
+    .row b{
+      font-size: 13px;
+      color: rgba(15,15,18,.88);
+    }
+    .row span{
+      font-size: 12px;
+      font-weight: 950;
+      color: rgba(15,15,18,.70);
+    }
+    .skill-actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      margin-top: 2px;
+    }
+    .details{
+      display:none;
+      border-top: 1px solid rgba(15,15,18,.08);
+      padding: 12px 12px;
+      color: rgba(15,15,18,.78);
+      font-size: 13.2px;
+      line-height: 1.6;
+      background: rgba(255,255,255,.85);
+    }
+    .details.open{ display:block; }
+
+    /* Barras animadas (Skills & Idiomas) */
+    .bars{
+      display:grid;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .bar{
+      border: 1px solid rgba(15,15,18,.10);
+      border-radius: 999px;
+      background: rgba(15,15,18,.03);
+      overflow:hidden;
+      height: 12px;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+    .bar:hover{
+      transform: scaleX(1.02);
+    }
+    .bar > i{
+      display:block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+      transition: width 1100ms cubic-bezier(.2,.9,.2,1);
+    }
+    .barlabel{
+      display:flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 12.6px;
+      color: rgba(15,15,18,.78);
+      font-weight: 850;
+      margin-bottom: 6px;
+    }
+    .barlabel em{
+      font-style: normal;
+      color: rgba(15,15,18,.65);
+      font-weight: 950;
+    }
+
+    /* Diferencial */
+    .callout{
+      border: 1px solid rgba(245,158,11,.22);
+      background: rgba(245,158,11,.10);
+      border-radius: 16px;
+      padding: 12px 12px;
+      color: rgba(15,15,18,.86);
+      line-height: 1.65;
+      font-size: 13.6px;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+    }
+    .callout:hover{
+      transform: translateY(-3px) scale(1.01);
+      background: rgba(245,158,11,.15);
+    }
+    .callout strong{ color: rgba(15,15,18,.92); }
+
+    /* Footer CTA */
+    .footer-cta{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 2px;
+    }
+    .footer-cta p{
+      margin:0;
+      font-size: 13.3px;
+      color: rgba(15,15,18,.75);
+      line-height: 1.55;
+      max-width: 70ch;
+    }
+
+    /* Micro-animación suave al aparecer */
+    .reveal{
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+    .reveal.on{
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Secciones oscuras premium */
+    .section-dark{
+      background: linear-gradient(180deg, #0b0b0b, #141414);
+      border-color: rgba(255,255,255,.12);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Efecto parallax en fondo oscuro */
+    .section-dark::before{
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(245,158,11,.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    .section-dark > *{
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-dark h2,
+    .section-dark .hint{
+      color: #ffffff;
+    }
+
+    .section-dark .timeline:before{
+      background: rgba(255,255,255,.25);
+    }
+
+    .section-dark .job{
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.12);
+    }
+
+    .section-dark .job-title,
+    .section-dark .job-meta{
+      color: #ffffff;
+    }
+
+    .section-dark .job-period{
+      background: rgba(255,255,255,.08);
+      color: #ffffff;
+      border-color: rgba(255,255,255,.18);
+    }
+
+    .section-dark .job-details{
+      border-top-color: rgba(255,255,255,.12);
+    }
+
+    .section-dark .job-details ul{
+      color: rgba(255,255,255,.85);
+    }
+    .section-dark .bar{
+      background: rgba(255,255,255,.15);
+      border-color: rgba(255,255,255,.18);
+    }
+
+    .section-dark .barlabel{
+      color: #ffffff;
+    }
+
+    .section-dark .barlabel em{
+      color: rgba(255,255,255,.75);
+    }
+    
+    .whatsapp-wrap{
+      position: relative;
+      display: inline-block;
+    }
+
+    .whatsapp-tip{
+      position: absolute;
+      bottom: 115%;
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      background: #111;
+      color: #fff;
+      font-size: 11.5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all .25s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,.45);
+      white-space: nowrap;
+    }
+
+    .whatsapp-wrap:hover .whatsapp-tip{
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    
+    /* Texto blanco en Portafolio */
+    #portafolio .profile-text{
+      color: rgba(255,255,255,.88);
+      line-height: 1.55;
+      max-width: 560px;
+    }
+
+    /* === Skill circular progress === */
+    .circle{
+      --size: 42px;
+      --stroke: 5px;
+
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+
+      background: conic-gradient(
+        var(--accent) 0deg,
+        rgba(0,0,0,.12) 0deg
+      );
+
+      display: grid;
+      place-items: center;
+
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--accent);
+
+      position: relative;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .circle:hover{
+      transform: rotate(360deg) scale(1.1);
+    }
+
+    .circle::after{
+      content: "";
+      width: calc(var(--size) - var(--stroke)*2);
+      height: calc(var(--size) - var(--stroke)*2);
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      z-index: 1;
+    }
+
+    /* TEXTO DEL PORCENTAJE */
+    .circle span{
+      position: relative;
+      z-index: 2;
+    }
+
+    /* === Parallax suave por secciones === */
+    .parallax{
+      position: relative;
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .parallax::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: rgba(0,0,0,.85);
+      z-index:0;
+    }
+
+    .parallax > *{
+      position: relative;
+      z-index:1;
+    }
+
+    #experiencia{
+      background-image: url("https://raw.githubusercontent.com/businessromandr-create/cvimages/blob/main/img/photo-1522071820081-009f0129c71c.jpeg?raw=true");
+    }
+
+    #skills{
+      background-image: url("https://raw.githubusercontent.com/businessromandr-create/cvimages/blob/main/img/photo-1518770660439-4636190af475x.jpg?raw=true");
+    }
+
+    #portafolio{
+      background-image: url("https://raw.githubusercontent.com/businessromandr-create/cvimages/blob/main/img/photo-1498050108023-c5249f4df085.jpeg?raw=true");
+    }
+    
+    /* === PRELOADER === */
+    #preloader{
+      position: fixed;
+      inset: 0;
+      background: #0b0b0d;
+      z-index: 99999;
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+
+    .loader-box{
+      text-align: center;
+      font-family: var(--font);
+    }
+
+    .loader-circle{
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,.15);
+      border-top-color: var(--accent);
+      animation: spin 1s linear infinite;
+      margin: 0 auto 14px;
+    }
+
+    #load-percent{
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    @keyframes spin{
+      to{ transform: rotate(360deg); }
+    }
+
+    /* Bloquea scroll mientras carga */
+    body.loading{
+      overflow: hidden;
+    }
+    
+    @media (max-width: 768px){
+      .parallax{
+        background-attachment: scroll;
+      }
+    }
+
+    /* === EFECTOS PARALLAX SCROLL DINÁMICO === */
+    .parallax-bg-layer{
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transform-style: preserve-3d;
+      transition: transform 0.1s linear;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body class="loading">
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="loader-box">
+    <div class="loader-circle"></div>
+    <p>Cargando contenido…</p>
+    <span id="load-percent">0%</span>
+  </div>
+</div>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="Marca personal">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <strong>Diego R. Román Espinoza</strong>
+          <span>Impresión · Gigantografía · Automatización (soporte)</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navegación">
+        <a class="chip" href="#perfil">Perfil</a>
+        <a class="chip" href="#experiencia">Experiencia</a>
+        <a class="chip" href="#habilidades">Habilidades</a>
+        <a class="chip" href="#diferencial">Diferencial</a>
+        <a class="chip" href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <div class="layout" aria-label="CV Web">
+
+      <!-- Sidebar (oscuro) -->
+      <aside class="card sidebar reveal parallax-layer parallax-3d" aria-label="Panel lateral">
+        <div class="hero-band">
+          <p class="name">Diego R. Román Espinoza</p>
+          <p class="role">Diseñador Gráfico &amp; Comunicación Visual</p>
+        </div>
+
+        <div class="profile-box">
+          <div class="photo-row">
+            <div class="photo" aria-label="Foto de perfil">
+              <img src="https://raw.githubusercontent.com/businessromandr-create/cvimages/main/Foto%20diego.png" alt="Diego R. Román Espinoza – Diseñador Gráfico y Comunicación Visual">
+            </div>
+            <div class="quick">
+              <p class="headline">Impresión · Gigantografía · Producción gráfica real</p>
+              <p class="meta">+10 años · Cochabamba, Bolivia</p>
+            </div>
+          </div>
+
+          <div class="value" role="note">
+            <strong>Valor principal:</strong> diseño listo para producción, con criterio técnico y tiempos controlados.
+            La automatización y la IA se usan como <strong>apoyo</strong> para acelerar tareas repetitivas y mejorar consistencia.
+          </div>
+
+          <div class="cta" aria-label="Acciones principales">
+            <div class="whatsapp-wrap">
+              <a class="btn primary" href="https://wa.me/59176494894" target="_blank">
+                WhatsApp <small>Abrir chat</small>
+              </a>
+              <span class="whatsapp-tip">(Enlace directo disponible)</span>
+            </div>
+            <a class="btn" href="mailto:businessromandr@gmail.com">
+              Email <small>Propuesta formal</small>
+            </a>
+          </div>
+        </div>
+
+        <div class="side-section">
+          <div>
+            <p class="side-title">Contacto</p>
+            <ul class="list">
+              <li class="li"><span class="pin" aria-hidden="true"></span><span><b>WhatsApp:</b> 76494894 (enlace directo disponible)</span></li>
+              <li class="li"><span class="pin" aria-hidden="true"></span><span><b>Email:</b> businessromandr@gmail.com</span></li>
+              <li class="li"><span class="pin" aria-hidden="true"></span><span><b>Ubicación:</b> Cochabamba, Bolivia</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="side-title">Enfoque</p>
+            <ul class="list">
+              <li class="li"><span class="pin" aria-hidden="true"></span><span><b>Impresión:</b> preparación y control visual</span></li>
+              <li class="li"><span class="pin" aria-hidden="true"></span><span><b>Gigantografía:</b> material publicitario y gestión</span></li>
+              <li class="li"><span class="pin" aria-hidden="true"></span><span><b>Optimización:</b> procesos más consistentes y ágiles</span></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Contenido (blanco) -->
+      <section class="card content reveal parallax-layer parallax-scroll" aria-label="Contenido principal">
+        <header class="content-top">
+          <div>
+            <h1>Currículum Web Interactivo</h1>
+            <p>Diseño + Producción + Automatización aplicada (soporte)</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn primary" href="https://wa.me/59176494894" target="_blank" rel="noopener" style="color:#1b1304;border-color:rgba(15,15,18,.14);">
+              WhatsApp
+            </a>
+            <a class="btn" href="mailto:businessromandr@gmail.com" style="color:#1b1304;border-color:rgba(15,15,18,.14);">
+              Email
+            </a>
+          </div>
+        </header>
+
+        <div class="content-body">
+
+          <!-- Perfil -->
+          <article class="section reveal" id="perfil" aria-label="Perfil profesional">
+            <div class="section-head">
+              <h2>Perfil profesional</h2>
+              <p class="hint"></p>
+            </div>
+
+            <p class="profile-text">
+              Diseñador gráfico con más de 10 años de experiencia en desarrollo visual de marca, contenido digital y producción gráfica.
+Especializado en creación de piezas para redes sociales, identidad institucional y comunicación visual estratégica.
+Experiencia coordinando producción, asegurando coherencia de marca y optimizando procesos creativos para mejorar tiempos y resultados.
+            </p>
+
+            <div class="chips" aria-label="Keywords">
+              <span class="tag">Diseño para impresión</span>
+              <span class="tag">Gigantografía</span>
+              <span class="tag">Producción real</span>
+              <span class="tag">Control de calidad</span>
+              <span class="tag">Optimización de procesos</span>
+              <span class="tag">IA como apoyo</span>
+            </div>
+          </article>
+
+          <!-- Experiencia -->
+          <article class="section section-dark reveal parallax" id="experiencia">
+            <div class="section-head">
+              <h2>Experiencia laboral</h2>
+              <p class="hint"></p>
+            </div>
+
+            <div class="timeline" aria-label="Timeline">
+
+              <!-- 1 -->
+              <div class="job" data-acc>
+                <span class="node" aria-hidden="true"></span>
+                <div class="job-head">
+                  <div>
+                    <p class="job-title">Diseñador Gráfico</p>
+                    <p class="job-meta">Infinitum Publicidad y Gigantografía</p>
+                  </div>
+                  <span class="job-period">2018 – Mar 2025</span>
+                </div>
+                <div class="job-actions">
+                  <button class="btn primary details-toggle" type="button" data-toggle>Ver detalles</button>
+                </div>
+                <div class="job-details" data-details>
+                  <ul>
+                    <li>Diseño gráfico para impresión y publicidad.</li>
+                    <li>Desarrollo de campañas visuales para redes sociales.</li>
+                    <li>Gestión de identidad visual para múltiples clientes.</li>
+                    <li>Coordinación con área comercial.</li>
+                    <li>Adaptación de contenido digital a distintos formatos.</li>
+                    <li>Coordinación de producción gráfica.</li>
+                    <li>Atención directa a clientes.</li>
+                    <li>Control de calidad y tiempos de entrega.</li>
+                    <li>Optimización de procesos productivos.</li>
+                    <li>Uso de automatización e IA como apoyo operativo y comercial.</li>
+                  </ul>
+                </div>
+              </div>
+			  
+              <!-- 2 -->
+              <div class="job" data-acc>
+                <span class="node" aria-hidden="true"></span>
+                <div class="job-head">
+                  <div>
+                    <p class="job-title">Ayudante de impresión y confección flexográfica</p>
+                    <p class="job-meta">SAINZPLAST</p>
+                  </div>
+                  <span class="job-period">Abr 2025 – Dic 2025</span>
+                </div>
+                <div class="job-actions">
+                  <button class="btn primary details-toggle" type="button" data-toggle>Ver detalles</button>
+                </div>
+                <div class="job-details" data-details>
+                  <ul>
+                    <li>Apoyo en procesos de impresión flexográfica.</li>
+                    <li>Confección y manipulación de materiales.</li>
+                    <li>Control básico de calidad.</li>
+                    <li>Coordinación con diseñadores y operadores.</li>
+                    <li>Comprensión de materiales, tiempos y errores productivos.</li>
+                  </ul>
+                </div>
+              </div>
+              
+              
+
+              <!-- 3 -->
+              <div class="job" data-acc>
+                <span class="node" aria-hidden="true"></span>
+                <div class="job-head">
+                  <div>
+                    <p class="job-title">Diseñador Gráfico</p>
+                    <p class="job-meta">Red &amp; Blue Impresores</p>
+                  </div>
+                  <span class="job-period">2016 – 2018</span>
+                </div>
+                <div class="job-actions">
+                  <button class="btn primary details-toggle" type="button" data-toggle>Ver detalles</button>
+                </div>
+                <div class="job-details" data-details>
+                  <ul>
+                    <li>Diseño para impresión y producción, cuidando legibilidad, formatos y preparación de archivos.</li>
+                    <li>Control visual orientado a salida consistente.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 4 -->
+              <div class="job" data-acc>
+                <span class="node" aria-hidden="true"></span>
+                <div class="job-head">
+                  <div>
+                    <p class="job-title">Diseñador Gráfico</p>
+                    <p class="job-meta">Intuitiva Publicidad</p>
+                  </div>
+                  <span class="job-period">2015</span>
+                </div>
+                <div class="job-actions">
+                  <button class="btn primary details-toggle" type="button" data-toggle>Ver detalles</button>
+                </div>
+                <div class="job-details" data-details>
+                  <ul>
+                    <li>Diseño de piezas publicitarias con enfoque en claridad, aplicación práctica y ejecución.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+		  
+		            <!-- Experiencia en Contenido Digital -->
+          <article class="section section-dark reveal parallax" id="experiencia">
+            <div class="section-head">
+              <h2>Experiencia en Contenido Digital</h2>
+              <p class="hint"></p>
+            </div>
+
+            <div class="timeline" aria-label="Timeline">
+
+              <!-- 1 -->
+              <div class="job" data-acc>
+                <span class="node" aria-hidden="true"></span>
+                <div class="job-head">
+                  <div>
+                    <p class="job-title">Diseño Contenido Digital</p>
+                    <p class="job-meta">Redes Sociales | KPI | Reels</p>
+                  </div>
+                  <span class="job-period">2026</span>
+                </div>
+                <div class="job-actions">
+                  <button class="btn primary details-toggle" type="button" data-toggle>Ver detalles</button>
+                </div>
+                <div class="job-details" data-details>
+                  <ul>
+                    <li>Diseño de publicaciones para Facebook e Instagram.</li>
+                    <li>Adaptación de formatos para campañas pagadas.</li>
+                    <li>Edición básica/intermedia de video.</li>
+                    <li>Optimización visual para conversión digital.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+		  
+		  
+
+          <!-- Habilidades -->
+          <article class="section reveal" id="habilidades" aria-label="Diseño + Automatización aplicada">
+            <div class="section-head">
+              <h2>Habilidades</h2>
+            </div>
+            <div class="grid-2">
+              <!-- A -->
+              <div class="skillcard" data-skill>
+                <div class="skillhead">
+                  <h3>Diseño &amp; Producción Gráfica</h3>
+                </div>
+
+                <div class="skillbody">
+                  <div class="row">
+                    <b>Diseño para impresión</b>
+                    <div class="circle" data-percent="100"><span>100%</span></div>
+                  </div>
+
+                  <div class="row">
+                    <b>Gigantografía</b>
+                    <div class="circle" data-percent="100"><span>100%</span></div>
+                  </div>
+
+                  <div class="row">
+                    <b>Preparación de archivos</b>
+                    <div class="circle" data-percent="90"><span>90%</span></div>
+                  </div>
+
+                  <div class="row">
+                    <b>Control de calidad visual</b>
+                    <div class="circle" data-percent="95"><span>95%</span></div>
+                  </div>
+
+                  <div class="row">
+                    <b>Flexografía (conocimiento práctico)</b>
+                    <div class="circle" data-percent="60"><span>60%</span></div>
+                  </div>
+                  
+                  <div class="skill-actions">
+                    <button class="toggle" type="button" data-skill-toggle>Ver detalles</button>
+                  </div>
+                </div>
+
+                <div class="details" data-skill-details>
+                  Mi enfoque es totalmente práctico y pensado para producción real. Me aseguro de que los formatos sean correctos, la legibilidad funcione en el resultado final y que cada pieza esté bien alineada a los materiales y procesos con los que se va a producir.
+                </div>
+              </div>
+
+              <!-- B -->
+              <div class="skillcard" data-skill>
+                <div class="skillhead">
+                  <h3>Automatización aplicada (soporte)</h3>
+                </div>
+
+                <div class="skillbody">
+                  <div class="row">
+                    <b>Automatización de procesos creativos</b>
+                    <div class="circle" data-percent="80"><span>80%</span></div>
+                  </div>
+
+                  <div class="row">
+                    <b>Agentes inteligentes para apoyo visual</b>
+                    <div class="circle" data-percent="70"><span>70%</span></div>
+                  </div>
+
+                  <div class="row">
+                    <b>Optimización de flujos de diseño</b>
+                    <div class="circle" data-percent="75"><span>75%</span></div>
+                  </div>
+
+                  <div class="row">
+                    <b>Apoyo en ventas y atención al cliente</b>
+                    <div class="circle" data-percent="90"><span>90%</span></div>
+                  </div>
+
+                  <div class="row">
+                    <b>IA generativa como asistencia creativa</b>
+                    <div class="circle" data-percent="80"><span>80%</span></div>
+                  </div>
+
+                  <div class="skill-actions">
+                    <button class="toggle" type="button" data-skill-toggle>Ver detalles</button>
+                  </div>
+                </div>
+
+                <div class="details" data-skill-details>
+                  +7 años trabajando con clientes comerciales. Coordinación de más de 200 proyectos de impresión y comunicación visual. Reducción de tiempos de entrega en 25% mediante optimización de flujo de trabajo.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Skills & Idiomas (animación) -->
+          <article class="section section-dark reveal parallax" id="skills">
+            <div class="section-head">
+              <h2>Skills &amp; Idiomas</h2>
+              <p class="hint"></p>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <div class="barlabel"><span>Impresión / Producción</span><em>90%</em></div>
+                <div class="bar" data-bar="90"><i></i></div>
+
+                <div style="height:10px;"></div>
+
+                <div class="barlabel"><span>Gigantografía</span><em>88%</em></div>
+                <div class="bar" data-bar="88"><i></i></div>
+
+                <div style="height:10px;"></div>
+
+                <div class="barlabel"><span>Optimización operativa</span><em>82%</em></div>
+                <div class="bar" data-bar="82"><i></i></div>
+              </div>
+
+              <div>
+                <div class="barlabel"><span>Español</span><em><span data-count="100">0</span>%</em></div>
+                <div class="bar" data-bar="100"><i></i></div>
+
+                <div style="height:10px;"></div>
+
+                <div class="barlabel"><span>Inglés</span><em><span data-count="65">0</span>%</em></div>
+                <div class="bar" data-bar="65"><i></i></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Diferencial -->
+          <article class="section reveal" id="diferencial" aria-label="Diseño + Automatización aplicada">
+            <div class="section-head">
+              <h2>Diseño + Automatización aplicada</h2>
+              <p class="hint">(Mi principal diferenciador)</p>
+            </div>
+
+            <div class="callout">
+              <strong>Diseño + automatización:</strong> diseño tradicional funcional, acelerado con procesos inteligentes. Sin sacrificar el criterio gráfico. Sin excluir la producción.
+            </div>
+          </article>
+
+          <!-- Portafolio -->
+          <article class="section section-dark reveal parallax" id="portafolio" aria-label="Portafolio">
+            <div class="section-head">
+              <h2>Portafolio y proyectos</h2>
+              <p class="hint"></p>
+            </div>
+
+            <p class="profile-text">
+              Trabajé en impresión comercial, desarrollo de identidad visual, gigantografía publicitaria, gestión de piezas de salida para distintos materiales y formatos. También implementé sistemas de automatización de flujo de trabajo para reducir tiempos y mejorar la consistencia productiva, aplicables tanto en diseño como en trato con clientes.
+            </p>
+
+              <div class="footer-cta">
+    <a class="btn primary"
+   href="https://drive.google.com/file/d/1omsQLd7__9R6B5gekLQlznX35sLNcbNL/view?usp=drive_link"
+   target="_blank"
+   rel="noopener">
+  Ver portafolio
+</a>
+          </article>
+
+          <!-- Contacto -->
+          <article class="section reveal" id="contacto" aria-label="Contacto">
+            <div class="section-head">
+              <h2>Contacto</h2>
+              <p class="hint"></p>
+            </div>
+
+            <div class="footer-cta">
+              <p>
+                Si buscas un diseñador que combine criterio gráfico con optimización productiva y conocimiento aplicado de IA/automatización, escribime. Respondo directo por WhatsApp o coordinamos una propuesta formal por correo.
+              </p>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a class="btn primary" href="https://wa.me/59176494894" target="_blank" rel="noopener">
+                  WhatsApp
+                </a>
+                <a class="btn" href="mailto:businessromandr@gmail.com">
+                  Email
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // ===== PRELOADER =====
+    let progress = 0;
+    const percentEl = document.getElementById('load-percent');
+    const preloader = document.getElementById('preloader');
+
+    const loader = setInterval(() => {
+      progress += Math.random() * 15;
+      if (progress > 100) progress = 100;
+      percentEl.textContent = Math.floor(progress) + '%';
+      
+      if (progress >= 100) {
+        clearInterval(loader);
+        setTimeout(() => {
+          preloader.style.opacity = '0';
+          preloader.style.transition = 'opacity 0.5s ease';
+          setTimeout(() => {
+            preloader.style.display = 'none';
+            document.body.classList.remove('loading');
+            initAnimations();
+          }, 500);
+        }, 300);
+      }
+    }, 80);
+
+    // ===== REVEAL ON SCROLL =====
+    function initAnimations() {
+      const reveals = document.querySelectorAll('.reveal');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('on');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      reveals.forEach(el => observer.observe(el));
+
+      // Barras animadas
+      const bars = document.querySelectorAll('[data-bar]');
+      const barObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const val = entry.target.getAttribute('data-bar');
+            entry.target.querySelector('i').style.width = val + '%';
+            barObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      bars.forEach(bar => barObserver.observe(bar));
+
+      // Counter animation
+      const counters = document.querySelectorAll('[data-count]');
+      counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-count'));
+        let current = 0;
+        const increment = target / 50;
+        
+        const countObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                  current = target;
+                  clearInterval(timer);
+                }
+                counter.textContent = Math.floor(current);
+              }, 30);
+              countObserver.unobserve(entry.target);
+            }
+          });
+        });
+        
+        countObserver.observe(counter);
+      });
+
+      // Círculos progresivos
+      const circles = document.querySelectorAll('.circle[data-percent]');
+      const circleObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const percent = parseInt(entry.target.getAttribute('data-percent'));
+            const deg = (percent / 100) * 360;
+            entry.target.style.background = `conic-gradient(
+              var(--accent) ${deg}deg,
+              rgba(0,0,0,.12) ${deg}deg
+            )`;
+            circleObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      circles.forEach(circle => circleObserver.observe(circle));
+    }
+
+    // ===== PARALLAX SCROLL EFFECT (Premium) =====
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const delta = scrolled - lastScroll;
+      lastScroll = scrolled;
+
+      // Parallax en secciones oscuras
+      const darkSections = document.querySelectorAll('.section-dark');
+      darkSections.forEach((section, index) => {
+        const rect = section.getBoundingClientRect();
+        const inView = rect.top < window.innerHeight && rect.bottom > 0;
+        
+        if (inView) {
+          const speed = 0.15 + (index * 0.05);
+          const yPos = -(scrolled * speed);
+          const beforeEl = section.querySelector('::before');
+          section.style.setProperty('--parallax-y', `${yPos}px`);
+          
+          // Aplicar transformación al pseudo-elemento a través de transform
+          if (section.style.transform) {
+            section.style.transform = `translateY(${yPos * 0.3}px)`;
+          }
+        }
+      });
+
+      // Parallax suave en cards
+      const scrollCards = document.querySelectorAll('.parallax-scroll');
+      scrollCards.forEach((card, idx) => {
+        const rect = card.getBoundingClientRect();
+        const inView = rect.top < window.innerHeight && rect.bottom > 0;
+        
+        if (inView) {
+          const scrollPercent = (window.innerHeight - rect.top) / window.innerHeight;
+          const movement = scrollPercent * 20 - 10;
+          card.style.transform = `translateY(${movement}px)`;
+        }
+      });
+    });
+
+    // ===== MOUSE PARALLAX 3D (Micro-interaction) =====
+    const parallax3DElements = document.querySelectorAll('.parallax-3d');
+    
+    parallax3DElements.forEach(el => {
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        const rotateX = ((y - centerY) / centerY) * 3;
+        const rotateY = ((x - centerX) / centerX) * -3;
+        
+        el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+      });
+      
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+      });
+    });
+
+    // ===== ACCORDION TOGGLES =====
+    document.querySelectorAll('[data-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const parent = btn.closest('[data-acc]');
+        const details = parent.querySelector('[data-details]');
+        details.classList.toggle('open');
+        btn.textContent = details.classList.contains('open') ? 'Ocultar detalles' : 'Ver detalles';
+      });
+    });
+
+    document.querySelectorAll('[data-skill-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const parent = btn.closest('[data-skill]');
+        const details = parent.querySelector('[data-skill-details]');
+        details.classList.toggle('open');
+        btn.textContent = details.classList.contains('open') ? 'Ocultar detalles' : 'Ver detalles';
+      });
+    });
+
+    // ===== SMOOTH SCROLL =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offset = 80;
+          const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
